@@ -38,10 +38,10 @@
 set -e
 
 echo "------------------------------------------"
-echo "--- bootstrap-on-linux.sh | 2026-11-12 ---"
+echo "--- bootstrap-on-linux.sh | 2026-12-22 ---"
 echo "------------------------------------------"
 
-UPDATE_ALL_SYSTEM_PACKAGES="$1"
+UPDATE_ALL_SYSTEM_PACKAGES="${1:-1}"
 
 if [ -f /etc/os-release ]; then
   OS_RELEASE_LOCATION="/etc/os-release"
@@ -69,7 +69,7 @@ function bootstrapOnDebian() {
 
   apt-get update
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     apt-get -qy upgrade
   fi
 
@@ -228,7 +228,7 @@ function bootstrapOnDebian() {
 function bootstrapOnUbuntu() {
   apt-get update
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     apt-get -qy upgrade
   fi
 
@@ -377,7 +377,7 @@ function bootstrapOnUbuntu() {
 function bootstrapOnLinuxMint() {
   apt-get update
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     apt-get -qy upgrade
   fi
 
@@ -554,7 +554,7 @@ function bootstrapOnFedora() {
       fi
     done
 
-    if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+    if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
       dnf -y upgrade --refresh
     fi
     dnf install -y \
@@ -622,7 +622,7 @@ function bootstrapOnFedora() {
 function bootstrapOnRedHat() {
   case "${LINUX_VERSION_ID}" in
     "9.6" | "9.7" | "9.8")
-      if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+      if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
         dnf -y upgrade --refresh
       fi
       dnf -y install dnf-plugins-core
@@ -760,7 +760,7 @@ function bootstrapOnRedHat() {
 function bootstrapOnRockyLinux() {
   case "${LINUX_VERSION_ID}" in
     "9.6" | "9.7" | "9.8")
-      if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+      if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
         dnf -y upgrade --refresh
       fi
       dnf -y install dnf-plugins-core
@@ -929,7 +929,7 @@ function bootstrapOnFuntoo() {
 }
 
 function bootstrapOnArch() {
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -978,7 +978,7 @@ function bootstrapOnArch() {
 function bootstrapOnManjaro() {
   pacman -Syu --needed --noconfirm archlinux-keyring manjaro-keyring
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -1030,7 +1030,7 @@ function bootstrapOnManjaro() {
 function bootstrapOnEndeavourOS() {
   pacman -Syu --needed --noconfirm archlinux-keyring
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -1079,7 +1079,7 @@ function bootstrapOnEndeavourOS() {
 function bootstrapOnCachyOS() {
   #    pacman -Syu --needed --noconfirm archlinux-keyring
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -1126,7 +1126,7 @@ function bootstrapOnCachyOS() {
 }
 
 case "${LINUX_ID}" in
-  "debian")
+  "debian" | "dhi")
     bootstrapOnDebian
     ;;
   "ubuntu")
