@@ -38,10 +38,10 @@
 set -e
 
 echo "------------------------------------------"
-echo "--- bootstrap-on-linux.sh | 2026-11-12 ---"
+echo "--- bootstrap-on-linux.sh | 2026-12-22 ---"
 echo "------------------------------------------"
 
-UPDATE_ALL_SYSTEM_PACKAGES="$1"
+UPDATE_ALL_SYSTEM_PACKAGES="${1:-1}"
 
 if [ -f /etc/os-release ]; then
   OS_RELEASE_LOCATION="/etc/os-release"
@@ -69,7 +69,7 @@ function bootstrapOnDebian() {
 
   apt-get update
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     apt-get -qy upgrade
   fi
 
@@ -228,7 +228,7 @@ function bootstrapOnDebian() {
 function bootstrapOnUbuntu() {
   apt-get update
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     apt-get -qy upgrade
   fi
 
@@ -377,7 +377,7 @@ function bootstrapOnUbuntu() {
 function bootstrapOnLinuxMint() {
   apt-get update
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     apt-get -qy upgrade
   fi
 
@@ -526,10 +526,10 @@ function bootstrapOnOpenSuseLeap() {
         libtool \
         libltdl7
 
-        # The Python site-packages directories do not get created automatically on openSUSE. Create them manually.
-        pythonVersion="3.13"
-        mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
-        mkdir -p /usr/lib/python${pythonVersion}/site-packages
+      # The Python site-packages directories do not get created automatically on openSUSE. Create them manually.
+      pythonVersion="3.13"
+      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+      mkdir -p /usr/lib/python${pythonVersion}/site-packages
       ;;
     *)
       echo "Sorry, this version of openSUSE Leap is unsupported"
@@ -554,7 +554,7 @@ function bootstrapOnFedora() {
       fi
     done
 
-    if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+    if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
       dnf -y upgrade --refresh
     fi
     dnf install -y \
@@ -606,13 +606,13 @@ function bootstrapOnFedora() {
       SDL2_image-devel \
       libtool-ltdl-devel
 
-      # The Python site-packages directory doesn't get created automatically on modern Fedora. Create it manually.
-      if [ ${fedoraVersion} -eq 45 ]; then
-        pythonVersion="3.15"
-      else
-        pythonVersion="3.14"
-      fi
-      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+    # The Python site-packages directory doesn't get created automatically on modern Fedora. Create it manually.
+    if [ ${fedoraVersion} -eq 45 ]; then
+      pythonVersion="3.15"
+    else
+      pythonVersion="3.14"
+    fi
+    mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
   else
     echo "Sorry, Fedora ${LINUX_VERSION_ID} is no longer supported"
     exit 2
@@ -622,7 +622,7 @@ function bootstrapOnFedora() {
 function bootstrapOnRedHat() {
   case "${LINUX_VERSION_ID}" in
     "9.6" | "9.7" | "9.8")
-      if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+      if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
         dnf -y upgrade --refresh
       fi
       dnf -y install dnf-plugins-core
@@ -678,9 +678,9 @@ function bootstrapOnRedHat() {
         mesa-libGLU-devel \
         libtool-ltdl-devel
 
-        # The Python site-packages directory doesn't get created automatically. Create it manually.
-        pythonVersion="3.9"
-        mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+      # The Python site-packages directory doesn't get created automatically. Create it manually.
+      pythonVersion="3.9"
+      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
       ;;
     "10.0" | "10.1" | "10.2")
       declare -a pkgs_to_uninstall=('SDL2-devel' 'SDL2')
@@ -746,9 +746,9 @@ function bootstrapOnRedHat() {
         mesa-libGLU-devel \
         libtool-ltdl-devel
 
-        # The Python site-packages directory doesn't get created automatically. Create it manually.
-        pythonVersion="3.12"
-        mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+      # The Python site-packages directory doesn't get created automatically. Create it manually.
+      pythonVersion="3.12"
+      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
       ;;
     *)
       echo "Sorry, this version of Red Hat is unsupported"
@@ -760,7 +760,7 @@ function bootstrapOnRedHat() {
 function bootstrapOnRockyLinux() {
   case "${LINUX_VERSION_ID}" in
     "9.6" | "9.7" | "9.8")
-      if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+      if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
         dnf -y upgrade --refresh
       fi
       dnf -y install dnf-plugins-core
@@ -816,9 +816,9 @@ function bootstrapOnRockyLinux() {
         mesa-libGLU-devel \
         libtool-ltdl-devel
 
-        # The Python site-packages directory doesn't get created automatically. Create it manually.
-        pythonVersion="3.9"
-        mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+      # The Python site-packages directory doesn't get created automatically. Create it manually.
+      pythonVersion="3.9"
+      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
       ;;
     "10.0" | "10.1" | "10.2")
       declare -a pkgs_to_uninstall=('SDL2-devel' 'SDL2')
@@ -884,9 +884,9 @@ function bootstrapOnRockyLinux() {
         mesa-libGLU-devel \
         libtool-ltdl-devel
 
-        # The Python site-packages directory doesn't get created automatically. Create it manually.
-        pythonVersion="3.12"
-        mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+      # The Python site-packages directory doesn't get created automatically. Create it manually.
+      pythonVersion="3.12"
+      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
       ;;
     *)
       echo "Sorry, this version of Rocky Linux is unsupported"
@@ -929,7 +929,7 @@ function bootstrapOnFuntoo() {
 }
 
 function bootstrapOnArch() {
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -978,7 +978,7 @@ function bootstrapOnArch() {
 function bootstrapOnManjaro() {
   pacman -Syu --needed --noconfirm archlinux-keyring manjaro-keyring
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -1030,7 +1030,7 @@ function bootstrapOnManjaro() {
 function bootstrapOnEndeavourOS() {
   pacman -Syu --needed --noconfirm archlinux-keyring
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -1079,7 +1079,7 @@ function bootstrapOnEndeavourOS() {
 function bootstrapOnCachyOS() {
   #    pacman -Syu --needed --noconfirm archlinux-keyring
 
-  if [ "${UPDATE_ALL_SYSTEM_PACKAGES}" -eq 1 ]; then
+  if [ ${UPDATE_ALL_SYSTEM_PACKAGES} -eq 1 ]; then
     pacman -Syyu --refresh --noconfirm
   fi
 
@@ -1126,7 +1126,7 @@ function bootstrapOnCachyOS() {
 }
 
 case "${LINUX_ID}" in
-  "debian")
+  "debian" | "dhi")
     bootstrapOnDebian
     ;;
   "ubuntu")
