@@ -30,36 +30,32 @@
 set -e
 
 echo "------------------------------"
-echo "--- bootstrap | 2025-11-26 ---"
+echo "--- bootstrap | 2026-12-22 ---"
 echo "------------------------------"
+
+UPDATE_ALL_SYSTEM_PACKAGES="${1:-1}"
 
 platform="$(uname | tr '[:upper:]' '[:lower:]')"
 
 case "$platform" in
     "linux"|"linux-gnu")
         echo "Bootstrapping on Linux..."
-        if [ -f ./script/bootstrap-on-linux.sh ] && [ -x ./script/bootstrap-on-linux.sh ]
-        then
-            ./script/bootstrap-on-linux.sh "$1"
-        elif [ -f ./bootstrap-on-linux.sh ] && [ -x ./bootstrap-on-linux.sh ]
-        then
-            ./bootstrap-on-linux.sh "$1"
+        SCRIPT_PATH="$(dirname "${BASH_SOURCE[0]}")/bootstrap-on-linux.sh"
+        if [ -f "${SCRIPT_PATH}" ] && [ -x "${SCRIPT_PATH}" ]; then
+          "${SCRIPT_PATH}" ${UPDATE_ALL_SYSTEM_PACKAGES}
         else
-            echo "Error locating bootstrap-on-linux.sh"
-            exit 3
+          echo "Error locating bootstrap-on-linux.sh"
+          exit 3
         fi
         ;;
     "darwin")
         echo "Bootstrapping on macOS X or later..."
-        if [ -f ./script/bootstrap-on-macOS.sh ] && [ -x ./script/bootstrap-on-macOS.sh ]
-        then
-            ./script/bootstrap-on-macOS.sh "$1"
-        elif [ -f ./bootstrap-on-macOS.sh ] && [ -x ./bootstrap-on-macOS.sh ]
-        then
-            ./bootstrap-on-macOS.sh "$1"
+        SCRIPT_PATH="$(dirname "${BASH_SOURCE[0]}")/bootstrap-on-macOS.sh"
+        if [ -f "${SCRIPT_PATH}" ] && [ -x "${SCRIPT_PATH}" ]; then
+          "${SCRIPT_PATH}" ${UPDATE_ALL_SYSTEM_PACKAGES}
         else
-            echo "Error locating bootstrap-on-macOS.sh"
-            exit 3
+          echo "Error locating bootstrap-on-macOS.sh"
+          exit 3
         fi
         ;;
     *)
