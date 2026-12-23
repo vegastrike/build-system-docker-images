@@ -36,7 +36,7 @@ ij_shell_redirect_followed_by_space = false
 ij_shell_switch_cases_indented = true
 ij_shell_use_unix_line_separator = true
 
-[{script/{bootstrap,cibuild}]
+[script/{bootstrap,cibuild}]
 indent_size = 2
 tab_width = 2
 ij_continuation_indent_size = 4
