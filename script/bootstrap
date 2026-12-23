@@ -9,7 +9,7 @@
 # @param  : just one parameter, either a 1 or a 0, to indicate whether or not to
 #           UPDATE_ALL_SYSTEM_PACKAGES
 #====================================
-# Copyright (C) 2020-2025 Roy Falk, Stephen G. Tuggy, Benjamen R. Meyer,
+# Copyright (C) 2020-2026 Roy Falk, Stephen G. Tuggy, Benjamen R. Meyer,
 # and other Vega Strike contributors
 #
 # This file is part of Vega Strike.
@@ -38,28 +38,28 @@ UPDATE_ALL_SYSTEM_PACKAGES="${1:-1}"
 platform="$(uname | tr '[:upper:]' '[:lower:]')"
 
 case "$platform" in
-    "linux"|"linux-gnu")
-        echo "Bootstrapping on Linux..."
-        SCRIPT_PATH="$(dirname "${BASH_SOURCE[0]}")/bootstrap-on-linux.sh"
-        if [ -f "${SCRIPT_PATH}" ] && [ -x "${SCRIPT_PATH}" ]; then
-          "${SCRIPT_PATH}" ${UPDATE_ALL_SYSTEM_PACKAGES}
-        else
-          echo "Error locating bootstrap-on-linux.sh"
-          exit 3
-        fi
-        ;;
-    "darwin")
-        echo "Bootstrapping on macOS X or later..."
-        SCRIPT_PATH="$(dirname "${BASH_SOURCE[0]}")/bootstrap-on-macOS.sh"
-        if [ -f "${SCRIPT_PATH}" ] && [ -x "${SCRIPT_PATH}" ]; then
-          "${SCRIPT_PATH}" ${UPDATE_ALL_SYSTEM_PACKAGES}
-        else
-          echo "Error locating bootstrap-on-macOS.sh"
-          exit 3
-        fi
-        ;;
-    *)
-        echo "Sorry, unrecognized or unsupported operating system"
-        exit 2
-        ;;
+  "linux" | "linux-gnu")
+    echo "Bootstrapping on Linux..."
+    SCRIPT_PATH="$(dirname "${BASH_SOURCE[0]}")/bootstrap-on-linux.sh"
+    if [ -f "${SCRIPT_PATH}" ] && [ -x "${SCRIPT_PATH}" ]; then
+      "${SCRIPT_PATH}" ${UPDATE_ALL_SYSTEM_PACKAGES}
+    else
+      echo "Error locating bootstrap-on-linux.sh"
+      exit 3
+    fi
+    ;;
+  "darwin")
+    echo "Bootstrapping on macOS X or later..."
+    SCRIPT_PATH="$(dirname "${BASH_SOURCE[0]}")/bootstrap-on-macOS.sh"
+    if [ -f "${SCRIPT_PATH}" ] && [ -x "${SCRIPT_PATH}" ]; then
+      "${SCRIPT_PATH}" ${UPDATE_ALL_SYSTEM_PACKAGES}
+    else
+      echo "Error locating bootstrap-on-macOS.sh"
+      exit 3
+    fi
+    ;;
+  *)
+    echo "Sorry, unrecognized or unsupported operating system"
+    exit 2
+    ;;
 esac
