@@ -38,7 +38,7 @@
 set -e
 
 echo "------------------------------------------"
-echo "--- bootstrap-on-linux.sh | 2026-12-22 ---"
+echo "--- bootstrap-on-linux.sh | 2026-12-31 ---"
 echo "------------------------------------------"
 
 UPDATE_ALL_SYSTEM_PACKAGES="${1:-1}"
@@ -463,6 +463,74 @@ function bootstrapOnOpenSuseLeap() {
       echo "Sorry, openSUSE Leap ${LINUX_VERSION_ID} is no longer supported"
       exit 2
       ;;
+    "16.1")
+      zypper --non-interactive refresh
+      zypper --non-interactive install -y \
+        libboost_log1_86_0-devel \
+        libboost_python-py3-1_86_0-devel \
+        libboost_system1_86_0-devel \
+        libboost_filesystem1_86_0-devel \
+        libboost_thread1_86_0-devel \
+        libboost_regex1_86_0-devel \
+        libboost_chrono1_86_0-devel \
+        libboost_atomic1_86_0-devel \
+        libboost_json1_86_0-devel \
+        libboost_container1_86_0-devel \
+        libboost_program_options1_86_0-devel \
+        cmake \
+        gcc-c++ \
+        git \
+        rpm-build \
+        autoconf \
+        autoconf-archive \
+        automake \
+        libtool \
+        curl \
+        zip \
+        unzip \
+        tar \
+        libX11-devel \
+        xorgproto-devel \
+        libXfixes-devel \
+        libXi-devel \
+        libXmu-devel \
+        libXrandr-devel \
+        libXss-devel \
+        libXtst-devel \
+        wayland-devel \
+        libxkbcommon-devel \
+        wayland-protocols-devel \
+        ibus-devel \
+        python313-Jinja2 \
+        freeglut-devel \
+        libopenal0 \
+        openal-soft-devel \
+        SDL3-devel \
+        SDL3_image-devel \
+        SDL2-devel \
+        SDL2_image-devel \
+        libvorbis-devel \
+        libglvnd-devel \
+        libjpeg-turbo \
+        libjpeg62-devel \
+        libpng16-devel \
+        libarchive-devel \
+        expat \
+        libexpat-devel \
+        libgtk-3-0 \
+        gtk3-devel \
+        python313-devel \
+        clang \
+        glu-devel \
+        Mesa-devel \
+        libtool \
+        libltdl7
+
+      # The Python site-packages directories do not get created automatically on openSUSE. Create them manually.
+      pythonVersion="3.13"
+      mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
+      mkdir -p /usr/lib/python${pythonVersion}/site-packages
+      ;;
     "16.0")
       zypper --non-interactive refresh
       zypper --non-interactive install -y \
@@ -820,7 +888,7 @@ function bootstrapOnRockyLinux() {
       pythonVersion="3.9"
       mkdir -p /usr/local/lib/python${pythonVersion}/site-packages
       ;;
-    "10.0" | "10.1" | "10.2")
+    "10.0" | "10.1" | "10.2" | "10.3")
       declare -a pkgs_to_uninstall=('SDL2-devel' 'SDL2')
       for pkg in "${pkgs_to_uninstall[@]}"; do
         if dnf list installed | grep -qF "$pkg"; then
