@@ -27,12 +27,15 @@ jobs:
           - 'linuxmintd/mint22-amd64'
           - 'debian:trixie'
           - 'debian:bookworm'
+          - 'opensuse/leap:16.1'
           - 'opensuse/leap:16.0'
           - 'fedora:45'
           - 'fedora:44'
           - 'fedora:43'
+          - 'rockylinux/rockylinux:10.3'
           - 'rockylinux/rockylinux:10.2'
           - 'rockylinux/rockylinux:9.8'
+          - 'dhi.io/python:3.15-debian13-sfw-dev'
           - 'dhi.io/python:3.14-debian13-dev'
           - 'dhi.io/python:3.14-debian13-sfw-dev'
           - 'dhi.io/python:3.13-debian13-dev'
@@ -40,18 +43,19 @@ jobs:
           - 'cachyos/cachyos:latest'
 
     steps:
-      - name: Checkout repository
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
           submodules: false
 
-      - name: Extract tag name etc
+      - name: Extract tag name
+        if: github.ref_type == 'tag'
         shell: bash
         run: |
-          echo "TAG_NAME=$(echo ${GITHUB_REF#refs/tags/} | sed 's/\//_/g')" >> $GITHUB_ENV
+          echo "TAG_NAME=$(echo "${GITHUB_REF#refs/tags/}" | sed 's/\//_/g')" >> "${GITHUB_ENV}"
 
-      - name: Test tag name etc
+      - name: Test tag name
         run: |
           echo "${TAG_NAME}"
 
